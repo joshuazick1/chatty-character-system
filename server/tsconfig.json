@@ -26,8 +26,10 @@
       "@/models/*": ["models/*"],
       "@/controllers/*": ["controllers/*"],
       "@/middleware/*": ["middleware/*"],
-      "@/config/*": ["config/*"]
-    }
+      "@/config/*": ["config/*"],
+      "@/storage/*": ["storage/*"]
+    },
+    "types": ["node", "jest"]
   },
   "include": [
     "src/**/*"
@@ -36,6 +38,7 @@
     "node_modules",
     "dist",
     "**/*.test.ts",
-    "**/*.spec.ts"
+    "**/*.spec.ts",
+    "src/__tests__/**/*"
   ]
 }
