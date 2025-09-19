@@ -1,30 +1,84 @@
-# Dependencies
+# ==========================================
+# AI Character Companion Ecosystem .gitignore
+# ==========================================
+
+# ==========================================
+# Dependencies & Package Managers
+# ==========================================
 node_modules/
 npm-debug.log*
 yarn-debug.log*
 yarn-error.log*
+pnpm-debug.log*
+lerna-debug.log*
 
-# Environment variables
+# Package manager lock files (uncomment if using specific manager)
+# package-lock.json
+# yarn.lock
+# pnpm-lock.yaml
+
+# ==========================================
+# Environment Variables & Secrets
+# ==========================================
 .env
 .env.local
 .env.development.local
 .env.test.local
 .env.production.local
+.env.staging.local
+.env.ci.local
 
-# Build outputs
+# Secrets and keys
+*.key
+*.pem
+*.crt
+*.cer
+*.p12
+*.pfx
+secrets/
+keys/
+
+# ==========================================
+# Build Outputs & Distribution
+# ==========================================
 dist/
 build/
-.next/
 out/
+.next/
+.nuxt/
+.output/
+.vercel/
+.netlify/
 
-# IDE and editor files
+# Server build outputs
+server/dist/
+server/build/
+client/dist/
+client/build/
+
+# ==========================================
+# IDE & Editor Files
+# ==========================================
 .vscode/
 .idea/
 *.swp
 *.swo
 *~
+.project
+.classpath
+.settings/
+*.sublime-project
+*.sublime-workspace
 
-# OS generated files
+# VS Code specific
+.vscode/settings.json
+.vscode/launch.json
+.vscode/extensions.json
+
+# ==========================================
+# OS Generated Files
+# ==========================================
+# macOS
 .DS_Store
 .DS_Store?
 ._*
@@ -33,80 +87,286 @@ out/
 ehthumbs.db
 Thumbs.db
 
-# Logs
+# Windows
+Thumbs.db
+ehthumbs.db
+Desktop.ini
+$RECYCLE.BIN/
+
+# Linux
+*~
+.directory
+.Trash-*
+
+# ==========================================
+# Logs & Debugging
+# ==========================================
 logs/
 *.log
 npm-debug.log*
 yarn-debug.log*
 yarn-error.log*
+pnpm-debug.log*
+lerna-debug.log*
 
-# Runtime data
+# Runtime logs
 pids/
 *.pid
 *.seed
 *.pid.lock
 
-# Coverage directory used by tools like istanbul
+# Debug files
+*.log
+debug.log
+error.log
+access.log
+
+# ==========================================
+# Testing & Coverage
+# ==========================================
 coverage/
 *.lcov
+.nyc_output/
+coverage-final.json
+coverage-summary.json
 
-# nyc test coverage
-.nyc_output
+# Test results
+test-results/
+junit.xml
+test-report.html
 
-# Dependency directories
-jspm_packages/
+# Jest cache
+.jest/
 
-# Optional npm cache directory
-.npm
+# Cypress
+cypress/videos/
+cypress/screenshots/
 
-# Optional REPL history
-.node_repl_history
+# Playwright
+test-results/
+playwright-report/
+playwright/.cache/
 
-# Output of 'npm pack'
-*.tgz
-
-# Yarn Integrity file
-.yarn-integrity
-
-# dotenv environment variables file
-.env
-
-# parcel-bundler cache (https://parceljs.org/)
-.cache
-.parcel-cache
-
-# next.js build output
-.next
-
-# nuxt.js build output
-.vuepress/dist
-
-# Serverless directories
-.serverless
-
-# FuseBox cache
-.fusebox/
-
-# DynamoDB Local files
-.dynamodb/
-
-# TernJS port file
-.tern-port
-
-# Stores VSCode versions used for testing VSCode extensions
-.vscode-test
-
-# Temporary folders
-tmp/
-temp/
-
-# Database files
+# ==========================================
+# Database Files
+# ==========================================
 *.db
 *.sqlite
 *.sqlite3
+*.db-journal
+*.db-shm
+*.db-wal
 
-# Docker
+# Supabase
+.supabase/
+supabase/.branches
+supabase/.temp
+
+# PostgreSQL
+postgres_data/
+pgdata/
+
+# Redis
+dump.rdb
+appendonly.aof
+
+# ==========================================
+# AI & ML Specific
+# ==========================================
+# Ollama models and cache
+ollama/
+models/
+embeddings/
+vector_cache/
+
+# AI model files
+*.onnx
+*.pb
+*.h5
+*.pkl
+*.joblib
+*.model
+
+# Training data and checkpoints
+checkpoints/
+training_data/
+model_weights/
+
+# ==========================================
+# Docker & Containerization
+# ==========================================
 .dockerignore
+docker-compose.override.yml
+.env.docker
 
-# Local development
+# Docker volumes
+docker/volumes/
+docker/logs/
+
+# Kubernetes
+.k8s/
+kubectl logs/
+
+# ==========================================
+# Development Tools & Cache
+# ==========================================
+# ESLint cache
+.eslintcache
+
+# Prettier cache
+.prettiercache
+
+# TypeScript cache
+*.tsbuildinfo
+.tscache/
+
+# Webpack cache
+.webpack/
+.cache/
+
+# Vite cache
+.vite/
+
+# Turborepo cache
+.turbo/
+
+# ==========================================
+# Temporary Files
+# ==========================================
+tmp/
+temp/
+.tmp/
+.cache/
+.parcel-cache/
+.fusebox/
+
+# ==========================================
+# Security & Sensitive Data
+# ==========================================
+# API keys and secrets
+config/secrets.*
+config/keys.*
+secrets.json
+keys.json
+
+# SSL certificates
+*.key
+*.pem
+*.crt
+*.cer
+*.p12
+*.pfx
+
+# ==========================================
+# Deployment & Infrastructure
+# ==========================================
+# Terraform
+.terraform/
+*.tfstate
+*.tfvars
+terraform.tfstate*
+
+# AWS
+.aws/
+sam-deploy.yaml
+
+# Vercel
+.vercel
+
+# Netlify
+.netlify/
+
+# Heroku
+.heroku/
+
+# ==========================================
+# Documentation Build
+# ==========================================
+docs/build/
+docs/.vuepress/dist/
+docs/.docusaurus/
+
+# ==========================================
+# Local Development
+# ==========================================
 .local
+.localhost
+.dev/
+development/
+staging/
+
+# User-specific files
+.user
+.personal
+
+# ==========================================
+# Archives & Backups
+# ==========================================
+*.tar.gz
+*.zip
+*.rar
+*.7z
+*.bak
+*.backup
+*.old
+
+# ==========================================
+# Specific to This Project
+# ==========================================
+# Character assets and media
+uploads/
+media/
+assets/generated/
+
+# Session files
+sessions/
+.session/
+
+# Plugin cache
+plugins/cache/
+plugins/temp/
+
+# Family sharing temp files
+families/temp/
+sharing/cache/
+
+# Memory system cache
+memory/cache/
+memory/temp/
+
+# AI conversation cache
+conversations/cache/
+ai/cache/
+
+# ==========================================
+# File System Specific
+# ==========================================
+# Fuse
+.fuse_hidden*
+
+# GNOME
+.gvfs/
+
+# KDE
+.directory
+
+# XFCE
+.xfce/
+
+# ==========================================
+# Legacy & Deprecated
+# ==========================================
+# Old build outputs
+build/
+dist/
+out/
+.next/
+.nuxt/
+
+# Old test coverage
+coverage/
+.nyc_output/
+
+# Old logs
+logs/
+*.log
