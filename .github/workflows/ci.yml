@@ -1,0 +1,118 @@
+name: CI/CD Pipeline
+
+on:
+  push:
+    branches: [ main, develop ]
+  pull_request:
+    branches: [ main, develop ]
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+
+    strategy:
+      matrix:
+        node-version: [18.x, 20.x]
+
+    steps:
+    - name: Checkout code
+      uses: actions/checkout@v4
+
+    - name: Setup Node.js ${{ matrix.node-version }}
+      uses: actions/setup-node@v4
+      with:
+        node-version: ${{ matrix.node-version }}
+        cache: 'npm'
+
+    - name: Install dependencies
+      run: npm ci
+
+    - name: Run type checking
+      run: npm run typecheck
+
+    - name: Run linting
+      run: npm run lint
+
+    - name: Run tests with coverage
+      run: npm run test:coverage
+
+    - name: Check coverage thresholds
+      run: npm run test:coverage:check
+
+    - name: Upload coverage reports
+      uses: codecov/codecov-action@v3
+      with:
+        file: ./coverage/lcov.info
+        flags: unittests
+        name: codecov-umbrella
+        fail_ci_if_error: true
+
+    - name: Generate coverage badge
+      if: matrix.node-version == '20.x'
+      run: |
+        COVERAGE=$(node -p "JSON.parse(require('fs').readFileSync('./coverage/coverage-summary.json')).total.statements.pct")
+        echo "COVERAGE_PERCENTAGE=$COVERAGE" >> $GITHUB_ENV
+
+    - name: Comment coverage on PR
+      if: github.event_name == 'pull_request' && matrix.node-version == '20.x'
+      uses: dorny/test-reporter@v1
+      with:
+        name: Test Results
+        path: 'coverage/junit.xml'
+        reporter: jest-junit
+        fail-on-error: true
+
+  coverage-badge:
+    runs-on: ubuntu-latest
+    needs: test
+    if: github.ref == 'refs/heads/main'
+
+    steps:
+    - name: Checkout code
+      uses: actions/checkout@v4
+
+    - name: Generate coverage badge
+      run: |
+        COVERAGE=$(node -p "JSON.parse(require('fs').readFileSync('./coverage/coverage-summary.json')).total.statements.pct")
+        BADGE_COLOR=$(
+          if (( $(echo "$COVERAGE >= 100" | bc -l) )); then echo "brightgreen";
+          elif (( $(echo "$COVERAGE >= 90" | bc -l) )); then echo "green";
+          elif (( $(echo "$COVERAGE >= 80" | bc -l) )); then echo "yellow";
+          elif (( $(echo "$COVERAGE >= 70" | bc -l) )); then echo "orange";
+          else echo "red"; fi
+        )
+        echo "COVERAGE=$COVERAGE" >> $GITHUB_ENV
+        echo "BADGE_COLOR=$BADGE_COLOR" >> $GITHUB_ENV
+
+    - name: Update coverage badge in README
+      run: |
+        sed -i "s|!\[Coverage\](https://img.shields.io/badge/coverage-[0-9]*%25-[a-z]*)|![Coverage](https://img.shields.io/badge/coverage-${COVERAGE}%25-${BADGE_COLOR})|g" README.md
+
+    - name: Commit coverage badge update
+      uses: stefanzweifel/git-auto-commit-action@v5
+      with:
+        commit_message: "Update coverage badge to ${{ env.COVERAGE }}%"
+        file_pattern: README.md
+
+  quality-gate:
+    runs-on: ubuntu-latest
+    needs: test
+    if: always()
+
+    steps:
+    - name: Quality Gate Check
+      run: |
+        if [[ "${{ needs.test.result }}" != "success" ]]; then
+          echo "❌ Quality gates failed - tests did not pass"
+          exit 1
+        fi
+
+        # Check if coverage is above 95%
+        COVERAGE=$(node -p "JSON.parse(require('fs').readFileSync('./coverage/coverage-summary.json')).total.statements.pct")
+        if (( $(echo "$COVERAGE < 95" | bc -l) )); then
+          echo "❌ Coverage too low: $COVERAGE% (minimum 95% required)"
+          exit 1
+        fi
+
+        echo "✅ All quality gates passed"
+        echo "Coverage: $COVERAGE%"
