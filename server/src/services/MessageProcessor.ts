@@ -4,7 +4,7 @@ import { MessageSanitizer, SanitizationResult } from './MessageSanitizer';
 import { MessageRouter, RoutingDecision, RoutingContext } from './MessageRouter';
 import { AIService } from './AIService';
 import { ConversationContextBuilder } from './ConversationContextBuilder';
-import { getConfig } from '../config';
+import { getConfig } from '../config/index';
 
 export interface ProcessingOptions {
   validate?: boolean;

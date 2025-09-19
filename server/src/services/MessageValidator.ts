@@ -22,10 +22,14 @@ export interface ValidationOptions {
 }
 
 export class MessageValidator {
-  constructor(profanityFilterEnabled: boolean = true) {
-    this.profanityFilterEnabled = profanityFilterEnabled;
-    // Configure from environment on initialization
-    this.configureFromEnvironment();
+  constructor(profanityFilterEnabled?: boolean) {
+    // If explicitly provided, use the parameter; otherwise configure from environment
+    if (profanityFilterEnabled !== undefined) {
+      this.profanityFilterEnabled = profanityFilterEnabled;
+    } else {
+      // Configure from environment on initialization
+      this.configureFromEnvironment();
+    }
   }
   private readonly DEFAULT_MAX_LENGTH = 2000;
   private readonly DEFAULT_MIN_LENGTH = 1;

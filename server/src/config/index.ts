@@ -6,7 +6,7 @@ import { AppConfig } from '../types';
  */
 export function getConfig(): AppConfig {
   return {
-    port: parseInt(process.env.PORT || '3000', 10),
+    port: parseInt(process.env.PORT || '3001', 10),
     environment: (process.env.NODE_ENV as 'development' | 'production' | 'test') || 'development',
 
     database: {

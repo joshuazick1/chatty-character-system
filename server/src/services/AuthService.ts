@@ -2,7 +2,7 @@ import * as bcrypt from 'bcrypt';
 import * as jwt from 'jsonwebtoken';
 import { User } from '../types';
 import { DatabaseService } from '../storage/DatabaseInterface';
-import { config } from '../config';
+import { config } from '../config/index';
 
 /**
  * Authentication service for user management, JWT tokens, and session handling

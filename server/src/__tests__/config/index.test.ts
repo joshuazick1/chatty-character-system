@@ -56,7 +56,7 @@ describe('Configuration', () => {
       const config = getConfig();
 
       expect(config).toBeDefined();
-      expect(config.port).toBe(3000);
+      expect(config.port).toBe(3001);
       expect(config.environment).toBe('development');
       expect(config.database.type).toBe('memory');
       expect(config.auth.jwtSecret).toBe('your-super-secret-jwt-key-change-in-production');
@@ -148,7 +148,7 @@ describe('Configuration', () => {
 
       const config = getConfig();
 
-      expect(config.port).toBe(3000); // default fallback
+      expect(config.port).toBe(3001); // default fallback
       expect(config.auth.bcryptRounds).toBe(12); // default fallback
       expect(config.ai.maxTokens).toBe(2000); // default fallback
       expect(config.ai.temperature).toBe(0.7); // default fallback
@@ -166,7 +166,7 @@ describe('Configuration', () => {
 
       const config = getConfig();
 
-      expect(config.port).toBe(3000); // default
+      expect(config.port).toBe(3001); // default
       expect(config.auth.bcryptRounds).toBe(12); // default
       expect(config.ai.maxTokens).toBe(2000); // default
       expect(config.ai.temperature).toBe(0.7); // default
