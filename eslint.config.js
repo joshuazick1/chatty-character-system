@@ -5,7 +5,7 @@ const tsparser = require('@typescript-eslint/parser');
 module.exports = [
   js.configs.recommended,
   {
-    files: ['src/**/*.ts'],
+    files: ['server/src/**/*.ts', 'client/**/*.ts'],
     languageOptions: {
       parser: tsparser,
       parserOptions: {
